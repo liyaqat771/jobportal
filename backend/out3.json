@@ -1,0 +1,26 @@
+[
+  {
+    "_id": "69a84a952091086128448389",
+    "companyId": {
+      "_id": "69a73292513754ef82f7b340",
+      "name": "khan",
+      "email": "khan@gmail.com"
+    },
+    "title": "engineer",
+    "description": "gnmkngkdnk",
+    "requirements": [],
+    "salary": "unpaid",
+    "location": "hyderabad",
+    "category": "Technology",
+    "type": "Internship",
+    "deadline": "2026-03-06T00:00:00.000Z",
+    "status": "expired",
+    "expiresAt": "2026-04-03T15:07:01.233Z",
+    "createdAt": "2026-03-04T15:07:01.257Z",
+    "updatedAt": "2026-04-14T11:22:09.121Z",
+    "__v": 0,
+    "isActive": false,
+    "id": "69a84a952091086128448389",
+    "applicationCount": 1
+  }
+]

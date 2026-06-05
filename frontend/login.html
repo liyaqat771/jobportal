@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Log in to your HireHub account to browse jobs, manage applications, or post new opportunities.">
+    <title>Log In — HireHub</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/enhancements.css">
+</head>
+
+<body>
+    <div class="auth-page">
+        <!-- Left Visual Side -->
+        <div class="auth-visual">
+            <div class="auth-visual-content">
+                <h2>Welcome back to HireHub</h2>
+                <p>Continue your journey to find the perfect opportunity or the ideal candidate.</p>
+                <div class="auth-visual-features">
+                    <div class="feature">
+                        <div class="feature-icon">🎯</div>
+                        <span>Track all your applications in one place</span>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🔔</div>
+                        <span>Get notified when companies respond</span>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">📊</div>
+                        <span>Access your personalized dashboard</span>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">💼</div>
+                        <span>10,000+ active job opportunities</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Form Side -->
+        <div class="auth-form-side">
+            <div class="auth-form-container">
+                <div class="auth-form-header">
+                    <a href="./index.html" class="nav-logo">
+                        <div class="logo-icon">H</div>
+                        HireHub
+                    </a>
+                    <h1>Log in to your account</h1>
+                    <p>Don't have an account? <a href="./register.html">Sign up for free</a></p>
+                </div>
+
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <div class="form-input-wrapper">
+                            <span class="input-icon">✉</span>
+                            <input type="email" id="email" class="form-input" placeholder="name@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="form-input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="password" class="form-input" placeholder="Enter your password"
+                                required>
+                            <button type="button" class="password-toggle"
+                                onclick="togglePassword('password', this)">👁</button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" checked>
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-submit">
+                        Log In
+                    </button>
+                </form>
+
+                <div class="auth-divider">or continue with</div>
+
+                <div class="social-buttons">
+                    <button class="btn-social" type="button">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path
+                                d="M18.171 8.368h-.67v-.035H10v3.333h4.709A4.998 4.998 0 0 1 5 10a5 5 0 0 1 5-5c1.275 0 2.434.48 3.317 1.266l2.357-2.357A8.295 8.295 0 0 0 10 1.667 8.333 8.333 0 1 0 18.171 8.368z"
+                                fill="#FFC107" />
+                            <path
+                                d="M2.628 6.121l2.74 2.009A4.998 4.998 0 0 1 10 5c1.275 0 2.434.48 3.317 1.266l2.357-2.357A8.295 8.295 0 0 0 10 1.667a8.329 8.329 0 0 0-7.372 4.454z"
+                                fill="#FF3D00" />
+                            <path
+                                d="M10 18.333a8.294 8.294 0 0 0 5.587-2.163l-2.579-2.183A4.963 4.963 0 0 1 10 15a4.998 4.998 0 0 1-4.701-3.305l-2.717 2.092A8.327 8.327 0 0 0 10 18.333z"
+                                fill="#4CAF50" />
+                            <path
+                                d="M18.171 8.368H17.5v-.035H10v3.333h4.709a5.014 5.014 0 0 1-1.703 2.321l2.58 2.183c-.182.166 2.747-2.003 2.747-6.17 0-.559-.057-1.104-.162-1.632z"
+                                fill="#1976D2" />
+                        </svg>
+                        Google
+                    </button>
+                    <button class="btn-social" type="button">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path
+                                d="M17.04 1.667H2.96a1.29 1.29 0 0 0-1.293 1.293v14.08A1.29 1.29 0 0 0 2.96 18.333h14.08a1.293 1.293 0 0 0 1.293-1.293V2.96a1.293 1.293 0 0 0-1.293-1.293zM6.84 15.833H4.167V7.917H6.84v7.916zM5.503 6.74a1.547 1.547 0 1 1 0-3.093 1.547 1.547 0 0 1 0 3.093zm10.33 9.093H13.16v-3.847c0-.918-.017-2.098-1.278-2.098-1.28 0-1.476 1-1.476 2.032v3.913H7.733V7.917h2.567v1.081h.035c.357-.676 1.23-1.389 2.53-1.389 2.707 0 3.207 1.782 3.207 4.098v4.126h-.24z"
+                                fill="#0A66C2" />
+                        </svg>
+                        LinkedIn
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/auth.js"></script>
+</body>
+
+</html>

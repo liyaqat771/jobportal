@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="HireHub College Admin Dashboard — Manage campus drives, students, and placement activities.">
+    <title>College Placement — HireHub</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/enhancements.css">
+    <link rel="stylesheet" href="./css/dashboard-enhancements.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="/" class="nav-logo">
+                    <div class="logo-icon">H</div>
+                    HireHub
+                </a>
+                <span class="admin-badge college-badge">COLLEGE</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="sidebar-link active" data-view="dashboard"
+                    onclick="switchView('dashboard', this); return false;">
+                    <span class="sidebar-icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="#" class="sidebar-link" data-view="students"
+                    onclick="switchView('students', this); return false;">
+                    <span class="sidebar-icon">🎓</span>
+                    Students
+                </a>
+                <a href="#" class="sidebar-link" data-view="companies"
+                    onclick="switchView('companies', this); return false;">
+                    <span class="sidebar-icon">🏢</span>
+                    Companies
+                </a>
+                <a href="#" class="sidebar-link" data-view="drives" onclick="switchView('drives', this); return false;">
+                    <span class="sidebar-icon">📅</span>
+                    Campus Drives
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="sidebar-link logout-btn" onclick="handleLogout()">
+                    <span class="sidebar-icon">🚪</span>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Top Bar -->
+            <header class="dashboard-topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-btn" onclick="toggleSidebar()">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <div>
+                        <h1 class="topbar-title" id="pageTitle">College Placement Dashboard</h1>
+                        <p class="topbar-subtitle" id="welcomeMsg">Campus Overview</p>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="topbar-avatar" id="avatarInitial"
+                        style="background: linear-gradient(135deg, #0d9488, #06b6d4);">C</div>
+                </div>
+            </header>
+
+            <!-- ============================== -->
+            <!-- DASHBOARD VIEW -->
+            <!-- ============================== -->
+            <section class="dashboard-view active" id="view-dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card stat-card-blue">
+                        <div class="stat-card-icon">🎓</div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-number" id="statTotalStudents">0</span>
+                            <span class="stat-card-label">Total Students</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-green">
+                        <div class="stat-card-icon">✅</div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-number" id="statPlacedStudents">0</span>
+                            <span class="stat-card-label">Placed</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-orange">
+                        <div class="stat-card-icon">⏳</div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-number" id="statUnplacedStudents">0</span>
+                            <span class="stat-card-label">Unplaced</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-purple">
+                        <div class="stat-card-icon">📅</div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-number" id="statActiveDrives">0</span>
+                            <span class="stat-card-label">Active Drives</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secondary Stats -->
+                <div class="stats-grid" style="margin-top: 20px;">
+                    <div class="stat-card" style="border-left: 4px solid #0d9488;">
+                        <div class="stat-card-icon">🏢</div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-number" id="statTotalCompanies">0</span>
+                            <span class="stat-card-label">Companies Available</span>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="border-left: 4px solid #6366f1;">
+                        <div class="stat-card-icon">📋</div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-number" id="statTotalDrives">0</span>
+                            <span class="stat-card-label">Total Drives</span>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="border-left: 4px solid #f59e0b;">
+                        <div class="stat-card-icon">📈</div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-number" id="statPlacementRate">0%</span>
+                            <span class="stat-card-label">Placement Rate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="dashboard-card" style="margin-top: 24px;">
+                    <div class="dashboard-card-header">
+                        <h2>Quick Actions</h2>
+                    </div>
+                    <div style="display: flex; gap: 12px; padding: 20px; flex-wrap: wrap;">
+                        <button class="btn btn-primary"
+                            onclick="switchView('drives', document.querySelector('[data-view=drives]')); setTimeout(() => openDriveModal(), 200);">
+                            📅 Schedule New Drive
+                        </button>
+                        <button class="btn btn-ghost"
+                            onclick="switchView('students', document.querySelector('[data-view=students]'))">
+                            🎓 View Students
+                        </button>
+                        <button class="btn btn-ghost"
+                            onclick="switchView('companies', document.querySelector('[data-view=companies]'))">
+                            🏢 Browse Companies
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================== -->
+            <!-- STUDENTS VIEW -->
+            <!-- ============================== -->
+            <section class="dashboard-view" id="view-students">
+                <div class="view-header">
+                    <h2>Student Management</h2>
+                    <div class="filter-group">
+                        <input type="text" id="studentSearch" class="filter-select"
+                            placeholder="🔍 Search name/email..." oninput="filterStudents()" style="min-width: 180px;">
+                        <select id="batchFilter" class="filter-select" onchange="filterStudents()">
+                            <option value="">All Batches</option>
+                            <option value="2024">2024</option>
+                            <option value="2025">2025</option>
+                            <option value="2026">2026</option>
+                        </select>
+                        <select id="branchFilter" class="filter-select" onchange="filterStudents()">
+                            <option value="">All Branches</option>
+                            <option value="CSE">CSE</option>
+                            <option value="ECE">ECE</option>
+                            <option value="EEE">EEE</option>
+                            <option value="ME">ME</option>
+                            <option value="CE">CE</option>
+                            <option value="IT">IT</option>
+                        </select>
+                        <select id="cgpaFilter" class="filter-select" onchange="filterStudents()">
+                            <option value="">Any CGPA</option>
+                            <option value="6">≥ 6.0</option>
+                            <option value="7">≥ 7.0</option>
+                            <option value="8">≥ 8.0</option>
+                            <option value="9">≥ 9.0</option>
+                        </select>
+                        <select id="statusFilter" class="filter-select" onchange="filterStudents()">
+                            <option value="">All Status</option>
+                            <option value="unplaced">Unplaced</option>
+                            <option value="placed">Placed</option>
+                            <option value="opted-out">Opted Out</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Filter summary bar -->
+                <div class="college-filter-summary" id="filterSummary" style="display:none;">
+                    <span id="filterSummaryText"></span>
+                    <button class="btn-clear-filters" onclick="clearStudentFilters()">✕ Clear All</button>
+                </div>
+
+                <div class="dashboard-table-wrapper">
+                    <table class="dashboard-table" id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Batch</th>
+                                <th>Branch</th>
+                                <th>CGPA</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsBody">
+                            <tr>
+                                <td colspan="7" class="empty-state">Loading students...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ============================== -->
+            <!-- COMPANIES VIEW -->
+            <!-- ============================== -->
+            <section class="dashboard-view" id="view-companies">
+                <div class="view-header">
+                    <h2>Available Companies</h2>
+                    <p class="view-subtitle">Approved companies available for campus drives</p>
+                </div>
+                <div class="college-companies-grid" id="companiesGrid">
+                    <div class="empty-state" style="padding: 40px; text-align: center; grid-column: 1/-1;">
+                        Loading companies...
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================== -->
+            <!-- CAMPUS DRIVES VIEW -->
+            <!-- ============================== -->
+            <section class="dashboard-view" id="view-drives">
+                <div class="view-header">
+                    <h2>Campus Drives</h2>
+                    <button class="btn btn-primary" onclick="openDriveModal()">
+                        ➕ Schedule Drive
+                    </button>
+                </div>
+                <div class="dashboard-table-wrapper">
+                    <table class="dashboard-table" id="drivesTable">
+                        <thead>
+                            <tr>
+                                <th>Drive Title</th>
+                                <th>Date</th>
+                                <th>Companies</th>
+                                <th>Eligibility</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="drivesBody">
+                            <tr>
+                                <td colspan="6" class="empty-state">Loading drives...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ============================== -->
+    <!-- CREATE/EDIT DRIVE MODAL -->
+    <!-- ============================== -->
+    <div class="modal-overlay" id="driveModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 id="driveModalTitle">Schedule Campus Drive</h2>
+                <button class="modal-close" onclick="closeDriveModal()">&times;</button>
+            </div>
+            <form id="driveForm" onsubmit="handleDriveSubmit(event)">
+                <div style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+                    <div class="form-group">
+                        <label for="driveTitle">Drive Title *</label>
+                        <div class="form-input-wrapper">
+                            <input type="text" id="driveTitle" class="form-input no-icon"
+                                placeholder="e.g. TCS Campus Recruitment 2024" required style="padding-left: 14px;">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="driveDescription">Description</label>
+                        <div class="form-input-wrapper">
+                            <textarea id="driveDescription" class="form-input no-icon" rows="3"
+                                placeholder="Brief about the drive..."
+                                style="padding-left: 14px; resize: vertical;"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="driveDate">Drive Date *</label>
+                            <div class="form-input-wrapper">
+                                <input type="date" id="driveDate" class="form-input no-icon" required
+                                    style="padding-left: 14px;">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="driveStatus">Status</label>
+                            <div class="form-input-wrapper">
+                                <select id="driveStatus" class="form-input no-icon" style="padding-left: 14px;">
+                                    <option value="upcoming">Upcoming</option>
+                                    <option value="ongoing">Ongoing</option>
+                                    <option value="completed">Completed</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Eligibility Criteria -->
+                    <div class="drive-eligibility-section">
+                        <h3 style="margin: 0 0 12px; font-size: 15px; color: var(--text-primary);">
+                            📋 Eligibility Criteria
+                        </h3>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="driveMinCGPA">Minimum CGPA</label>
+                                <div class="form-input-wrapper">
+                                    <input type="number" id="driveMinCGPA" class="form-input no-icon" min="0" max="10"
+                                        step="0.1" placeholder="e.g. 7.0" style="padding-left: 14px;">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="driveBatches">Batches (comma-separated)</label>
+                                <div class="form-input-wrapper">
+                                    <input type="text" id="driveBatches" class="form-input no-icon"
+                                        placeholder="e.g. 2024, 2025" style="padding-left: 14px;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="driveBranches">Branches (comma-separated)</label>
+                            <div class="form-input-wrapper">
+                                <input type="text" id="driveBranches" class="form-input no-icon"
+                                    placeholder="e.g. CSE, ECE, IT" style="padding-left: 14px;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Company Selection -->
+                    <div class="form-group">
+                        <label>Invite Companies</label>
+                        <div class="drive-company-checkboxes" id="driveCompanyList">
+                            Loading companies...
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-actions" style="padding: 0 24px 24px;">
+                    <button type="button" class="btn btn-ghost" onclick="closeDriveModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="driveSubmitBtn">Schedule Drive</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ELIGIBLE STUDENTS MODAL -->
+    <div class="modal-overlay" id="eligibleModal">
+        <div class="modal-content" style="max-width: 650px;">
+            <div class="modal-header">
+                <h2 id="eligibleModalTitle">Eligible Students</h2>
+                <button class="modal-close" onclick="closeEligibleModal()">&times;</button>
+            </div>
+            <div style="padding: 24px;">
+                <div class="eligible-criteria-bar" id="eligibleCriteriaBar"></div>
+                <div class="dashboard-table-wrapper" style="max-height: 400px; overflow-y: auto;">
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Batch</th>
+                                <th>Branch</th>
+                                <th>CGPA</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="eligibleStudentsBody">
+                            <tr>
+                                <td colspan="6" class="empty-state">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Modal -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-content" style="max-width: 440px;">
+            <div class="modal-header">
+                <h2 id="confirmModalTitle">Confirm Action</h2>
+                <button class="modal-close" onclick="closeConfirmModal()">&times;</button>
+            </div>
+            <p id="confirmModalMsg" style="padding: 16px 24px; color: #64748b; line-height: 1.6;"></p>
+            <div class="modal-actions" style="padding: 0 24px 24px;">
+                <button type="button" class="btn btn-ghost" onclick="closeConfirmModal()">Cancel</button>
+                <button type="button" class="btn btn-primary" id="confirmModalBtn"
+                    style="background: #dc2626;">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/college-dashboard.js"></script>
+</body>
+
+</html>

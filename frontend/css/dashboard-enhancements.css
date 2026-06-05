@@ -1,0 +1,1054 @@
+/* ===================================
+   HIREHUB — Dashboard & Jobs Page
+   Premium UI/UX Enhancement Layer
+   =================================== */
+
+/* ── Sidebar Enhancements ────────────────────── */
+.sidebar {
+    background: linear-gradient(180deg, #1a1440 0%, #0f172a 40%, #0c0f1a 100%);
+    border-right: 1px solid rgba(99, 102, 241, 0.1);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+}
+
+.sidebar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(ellipse 150px 200px at 20% 20%, rgba(99, 102, 241, 0.08), transparent),
+        radial-gradient(ellipse 120px 160px at 80% 80%, rgba(13, 148, 136, 0.06), transparent);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.sidebar>* {
+    position: relative;
+    z-index: 1;
+}
+
+.sidebar-header {
+    border-bottom: 1px solid rgba(99, 102, 241, 0.12);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.sidebar-header .nav-logo {
+    text-shadow: 0 0 20px rgba(129, 140, 248, 0.2);
+}
+
+.sidebar-nav {
+    gap: 6px;
+}
+
+.sidebar-link {
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(13, 148, 136, 0.1));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: inherit;
+}
+
+.sidebar-link:hover::before {
+    opacity: 1;
+}
+
+.sidebar-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(4px);
+    color: var(--white);
+}
+
+.sidebar-link:hover .sidebar-icon {
+    transform: scale(1.15);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-icon {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-link.active {
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.9), rgba(99, 102, 241, 0.7));
+    box-shadow:
+        0 4px 15px rgba(79, 70, 229, 0.4),
+        0 0 20px rgba(99, 102, 241, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(129, 140, 248, 0.3);
+}
+
+.sidebar-link.active::after {
+    content: '';
+    position: absolute;
+    right: 12px;
+    width: 6px;
+    height: 6px;
+    background: #a5b4fc;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(165, 180, 252, 0.6);
+    animation: activePulse 2s ease-in-out infinite;
+}
+
+@keyframes activePulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(0.7);
+    }
+}
+
+.sidebar-footer {
+    border-top: 1px solid rgba(99, 102, 241, 0.1);
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.logout-btn {
+    border-radius: 12px !important;
+}
+
+.logout-btn:hover {
+    box-shadow: 0 0 15px rgba(220, 38, 38, 0.15) !important;
+}
+
+.admin-badge {
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+    animation: badgeGlow 3s ease-in-out infinite;
+}
+
+@keyframes badgeGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 2px 16px rgba(249, 115, 22, 0.5);
+    }
+}
+
+
+/* ── Topbar Enhancements ────────────────────── */
+.dashboard-topbar {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.topbar-title {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.topbar-avatar {
+    box-shadow: 0 2px 10px rgba(79, 70, 229, 0.3);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.topbar-avatar:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 16px rgba(79, 70, 229, 0.4);
+}
+
+
+/* ── Dashboard Main Background ────────────────────── */
+.dashboard-main {
+    background: linear-gradient(135deg, #f8faff 0%, #f1f5ff 50%, #f5f3ff 100%);
+    min-height: 100vh;
+}
+
+.dashboard-view {
+    animation: dashFadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes dashFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ── Stat Card Enhancements ────────────────────── */
+.stat-card {
+    border-radius: 16px;
+    border: 1px solid rgba(226, 232, 240, 0.6);
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    opacity: 0.05;
+    transform: translate(30%, -30%);
+    transition: all 0.4s ease;
+}
+
+.stat-card-blue::after {
+    background: var(--primary);
+}
+
+.stat-card-green::after {
+    background: #059669;
+}
+
+.stat-card-purple::after {
+    background: #7c3aed;
+}
+
+.stat-card-orange::after {
+    background: #f59e0b;
+}
+
+.stat-card-red::after {
+    background: #dc2626;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.06),
+        0 4px 12px rgba(0, 0, 0, 0.04);
+    border-color: rgba(99, 102, 241, 0.15);
+}
+
+.stat-card:hover::after {
+    opacity: 0.1;
+    transform: translate(20%, -20%) scale(1.5);
+}
+
+.stat-card-icon {
+    border-radius: 14px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.stat-card:hover .stat-card-icon {
+    transform: scale(1.1) rotate(-5deg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card-number {
+    background: linear-gradient(135deg, #1e293b, #475569);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover .stat-card-number {
+    background: linear-gradient(135deg, var(--primary), #7c3aed);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.stat-card-label {
+    transition: color 0.3s ease;
+}
+
+.stat-card:hover .stat-card-label {
+    color: var(--gray-600);
+}
+
+
+/* ── Dashboard Card Enhancements ────────────────────── */
+.dashboard-card {
+    border-radius: 16px;
+    border: 1px solid rgba(226, 232, 240, 0.6);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    border-color: rgba(99, 102, 241, 0.12);
+}
+
+.dashboard-card-header {
+    background: linear-gradient(135deg, rgba(248, 250, 252, 0.8), rgba(241, 245, 249, 0.6));
+    border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+}
+
+.dashboard-card-header h2 {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+}
+
+.dashboard-card-header h2::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 40px;
+    height: 2.5px;
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    border-radius: 2px;
+}
+
+
+/* ── Table Enhancements ────────────────────── */
+.dashboard-table thead th {
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    font-weight: 700;
+    color: var(--gray-500);
+    letter-spacing: 0.6px;
+    position: relative;
+}
+
+.dashboard-table thead th::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary-subtle), rgba(99, 102, 241, 0.15), var(--primary-subtle));
+}
+
+.dashboard-table tbody tr {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.dashboard-table tbody tr:hover {
+    background: linear-gradient(90deg, rgba(79, 70, 229, 0.03), rgba(99, 102, 241, 0.02), transparent);
+    transform: scale(1.005);
+}
+
+.dashboard-table tbody tr:hover td:first-child {
+    box-shadow: inset 3px 0 0 var(--primary);
+}
+
+.dashboard-table tbody td {
+    transition: all 0.2s ease;
+}
+
+.dashboard-table tbody tr:nth-child(even) {
+    background: rgba(248, 250, 252, 0.5);
+}
+
+.dashboard-table tbody tr:nth-child(even):hover {
+    background: linear-gradient(90deg, rgba(79, 70, 229, 0.04), rgba(99, 102, 241, 0.02), rgba(248, 250, 252, 0.5));
+}
+
+
+/* ── Status Badge Enhancements ────────────────────── */
+.status-badge {
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.status-badge:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.status-active {
+    box-shadow: 0 1px 4px rgba(5, 150, 105, 0.15);
+}
+
+.status-applied {
+    box-shadow: 0 1px 4px rgba(79, 70, 229, 0.12);
+}
+
+
+/* ── Quick Action Buttons ────────────────────── */
+.dashboard-card .btn {
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-card .btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.5s ease, height 0.5s ease;
+}
+
+.dashboard-card .btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.dashboard-card .btn-primary {
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
+}
+
+.dashboard-card .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(79, 70, 229, 0.35);
+}
+
+.dashboard-card .btn-ghost,
+.dashboard-card .btn-sm:not(.btn-primary) {
+    transition: all 0.3s ease;
+}
+
+.dashboard-card .btn-ghost:hover,
+.dashboard-card .btn-sm:not(.btn-primary):hover {
+    background: var(--primary-subtle);
+    color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.1);
+}
+
+
+/* ── Job Manage Card Enhancements ────────────────────── */
+.job-manage-card {
+    border-radius: 16px;
+    border: 1px solid rgba(226, 232, 240, 0.6);
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.job-manage-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), #7c3aed, var(--accent));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.job-manage-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.06),
+        0 4px 12px rgba(79, 70, 229, 0.04);
+    border-color: rgba(99, 102, 241, 0.15);
+}
+
+.job-manage-card:hover::before {
+    opacity: 1;
+}
+
+.job-manage-left h3 {
+    transition: color 0.2s ease;
+}
+
+.job-manage-card:hover .job-manage-left h3 {
+    color: var(--primary);
+}
+
+.job-manage-actions .btn {
+    border-radius: 10px;
+}
+
+
+/* ── Empty State Box ────────────────────── */
+.empty-state-box {
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.9));
+    border: 2px dashed rgba(148, 163, 184, 0.3);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.empty-state-box:hover {
+    border-color: rgba(99, 102, 241, 0.3);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+.empty-state-box .empty-icon {
+    animation: emptyBounce 3s ease-in-out infinite;
+}
+
+@keyframes emptyBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+
+/* ── Modal Enhancements ────────────────────── */
+.modal-overlay {
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(8px) saturate(160%);
+    -webkit-backdrop-filter: blur(8px) saturate(160%);
+}
+
+.modal-content {
+    border-radius: 20px;
+    border: 1px solid rgba(226, 232, 240, 0.5);
+    box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.12),
+        0 8px 16px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    animation: modalSlideUpEnhanced 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalSlideUpEnhanced {
+    from {
+        transform: translateY(30px) scale(0.97);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-close {
+    border-radius: 12px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal-close:hover {
+    background: #fef2f2;
+    color: #dc2626;
+    transform: rotate(90deg);
+}
+
+
+/* ── Profile Form Card ────────────────────── */
+.profile-form-card {
+    border-radius: 16px;
+    border: 1px solid rgba(226, 232, 240, 0.6);
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+
+/* ===================================
+   JOBS BROWSING PAGE ENHANCEMENTS
+   =================================== */
+
+/* ── Page Header ────────────────────── */
+.jobs-page-header {
+    background:
+        radial-gradient(ellipse 600px 300px at 20% 50%, rgba(79, 70, 229, 0.08), transparent),
+        radial-gradient(ellipse 500px 250px at 80% 30%, rgba(124, 58, 237, 0.06), transparent),
+        radial-gradient(ellipse 400px 200px at 50% 80%, rgba(13, 148, 136, 0.05), transparent),
+        linear-gradient(135deg, #eef2ff 0%, #f5f3ff 50%, #fce7f3 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.jobs-page-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.015;
+    pointer-events: none;
+}
+
+.jobs-page-header h1 {
+    font-size: 2.75rem;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.jobs-page-header .highlight {
+    background: linear-gradient(135deg, var(--primary), #7c3aed, var(--accent));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: gradientShift 4s ease infinite;
+}
+
+@keyframes gradientShift {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.jobs-page-subtitle {
+    font-size: 1.15rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* ── Search Bar Enhancements ────────────────────── */
+.search-input-wrap {
+    border: 2px solid rgba(226, 232, 240, 0.6);
+    border-radius: 18px;
+    box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.04),
+        0 1px 3px rgba(0, 0, 0, 0.02);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-input-wrap:focus-within {
+    border-color: var(--primary-light);
+    box-shadow:
+        0 0 0 4px rgba(79, 70, 229, 0.08),
+        0 8px 24px rgba(79, 70, 229, 0.08);
+    transform: translateY(-2px);
+}
+
+.search-submit-btn {
+    border-radius: 14px;
+    background: linear-gradient(135deg, #4f46e5, #6366f1, #818cf8);
+    background-size: 200% 200%;
+    animation: btnGradientShift 3s ease infinite;
+    box-shadow:
+        0 3px 10px rgba(79, 70, 229, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes btnGradientShift {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.search-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 6px 20px rgba(79, 70, 229, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.search-submit-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+}
+
+
+/* ── Filter Tabs Enhancements ────────────────────── */
+.jobs-filter-tabs {
+    padding-bottom: var(--space-lg);
+    gap: 10px;
+}
+
+.filter-tab {
+    border-radius: 12px;
+    border: 1.5px solid rgba(226, 232, 240, 0.8);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    position: relative;
+    overflow: hidden;
+}
+
+.filter-tab::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.06), rgba(124, 58, 237, 0.04));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.filter-tab:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    border-color: var(--primary-light);
+}
+
+.filter-tab:hover::before {
+    opacity: 1;
+}
+
+.filter-tab.active {
+    background: linear-gradient(135deg, var(--primary), #6366f1);
+    border-color: transparent;
+    box-shadow:
+        0 4px 14px rgba(79, 70, 229, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+
+/* ── Type Pills Enhancements ────────────────────── */
+.type-pill {
+    border-radius: 10px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1.5px solid rgba(226, 232, 240, 0.6);
+}
+
+.type-pill:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04);
+}
+
+.type-pill.active {
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.08), rgba(99, 102, 241, 0.12));
+    border-color: rgba(99, 102, 241, 0.3);
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.1);
+}
+
+
+/* ── Jobs Content Area ────────────────────── */
+.jobs-page-content {
+    background: linear-gradient(180deg, transparent 0%, rgba(248, 250, 255, 0.5) 100%);
+}
+
+
+/* ── Job Listing Card Enhancements ────────────────────── */
+.job-listing-card {
+    border-radius: 18px;
+    border: 1px solid rgba(226, 232, 240, 0.6);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.job-listing-card::before {
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), #7c3aed, var(--accent));
+    border-radius: 18px 18px 0 0;
+}
+
+/* Shine sweep effect */
+.job-listing-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.3) 50%, transparent 60%);
+    transition: left 0.6s ease;
+    pointer-events: none;
+}
+
+.job-listing-card:hover::after {
+    left: 120%;
+}
+
+.job-listing-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.06),
+        0 4px 12px rgba(79, 70, 229, 0.04);
+    border-color: rgba(99, 102, 241, 0.15);
+}
+
+.job-listing-card:hover::before {
+    opacity: 1;
+}
+
+/* Staggered animation for job cards */
+.job-listing-card:nth-child(1) {
+    animation-delay: 0ms;
+}
+
+.job-listing-card:nth-child(2) {
+    animation-delay: 60ms;
+}
+
+.job-listing-card:nth-child(3) {
+    animation-delay: 120ms;
+}
+
+.job-listing-card:nth-child(4) {
+    animation-delay: 180ms;
+}
+
+.job-listing-card:nth-child(5) {
+    animation-delay: 240ms;
+}
+
+.job-listing-card:nth-child(6) {
+    animation-delay: 300ms;
+}
+
+.job-listing-card:nth-child(7) {
+    animation-delay: 360ms;
+}
+
+.job-listing-card:nth-child(8) {
+    animation-delay: 420ms;
+}
+
+.job-listing-card:nth-child(9) {
+    animation-delay: 480ms;
+}
+
+.job-listing-company-avatar {
+    border-radius: 14px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.job-listing-card:hover .job-listing-company-avatar {
+    transform: scale(1.08) rotate(-3deg);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.job-listing-title {
+    transition: color 0.2s ease;
+}
+
+.job-listing-card:hover .job-listing-title {
+    color: var(--primary);
+}
+
+.job-listing-tags .tag {
+    transition: all 0.2s ease;
+    border-radius: 8px;
+}
+
+.job-listing-tags .tag:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.job-listing-footer {
+    border-top: 1px solid rgba(226, 232, 240, 0.5);
+}
+
+
+/* ── Spinner Enhancement ────────────────────── */
+.spinner {
+    border: 3px solid rgba(226, 232, 240, 0.5);
+    border-top-color: var(--primary);
+    box-shadow: 0 0 15px rgba(79, 70, 229, 0.1);
+}
+
+
+/* ── Job Detail Modal Enhancements ────────────────────── */
+.job-detail-modal {
+    border-radius: 24px;
+}
+
+.detail-header {
+    position: relative;
+}
+
+.detail-company-avatar {
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.detail-company-avatar:hover {
+    transform: scale(1.05);
+}
+
+.detail-title {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.detail-info-grid {
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(248, 250, 252, 0.9), rgba(241, 245, 249, 0.8));
+    border: 1px solid rgba(226, 232, 240, 0.5);
+}
+
+.detail-info-item {
+    transition: transform 0.2s ease;
+}
+
+.detail-info-item:hover {
+    transform: translateY(-2px);
+}
+
+
+/* ── Apply Modal Enhancements ────────────────────── */
+.apply-modal {
+    border-radius: 24px;
+}
+
+.apply-modal h2 {
+    background: linear-gradient(135deg, #1e293b, var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+
+/* ── Filter Select Enhancements ────────────────────── */
+.filter-select {
+    border-radius: 10px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1.5px solid rgba(226, 232, 240, 0.8);
+}
+
+.filter-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.08);
+    transform: translateY(-1px);
+}
+
+.filter-select:hover {
+    border-color: var(--gray-300);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+
+/* ── View Header Enhancements ────────────────────── */
+.view-header h2 {
+    background: linear-gradient(135deg, #1e293b, #475569);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    display: inline-block;
+}
+
+.view-header h2::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    border-radius: 2px;
+}
+
+
+/* ── Action Buttons Enhancements ────────────────────── */
+.btn-action {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.btn-action:hover {
+    transform: scale(1.15);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn-action-success:hover {
+    box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
+}
+
+.btn-action-danger:hover {
+    box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);
+}
+
+
+/* ── Type Badge Enhancements ────────────────────── */
+.type-badge {
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.type-badge:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ── Scrollbar for Dashboard ────────────────────── */
+.dashboard-main::-webkit-scrollbar {
+    width: 6px;
+}
+
+.dashboard-main::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.dashboard-main::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.3);
+    border-radius: 3px;
+}
+
+.dashboard-main::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.5);
+}
+
+
+/* ── Reduced Motion ────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+
+    .stat-card,
+    .dashboard-card,
+    .job-listing-card,
+    .job-manage-card,
+    .sidebar-link,
+    .filter-tab,
+    .type-pill,
+    .btn-action,
+    .modal-content,
+    .topbar-avatar,
+    .search-input-wrap {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .job-listing-card::after,
+    .sidebar-link.active::after,
+    .admin-badge {
+        animation: none !important;
+    }
+
+    .jobs-page-header .highlight,
+    .search-submit-btn {
+        animation: none !important;
+    }
+}

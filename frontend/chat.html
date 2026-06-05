@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat — HireHub</title>
+    <meta name="description" content="Real-time messaging between recruiters and shortlisted students on HireHub">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/enhancements.css">
+    <style>
+        /* ═══════════════════════════════════════════
+           CHAT PAGE STYLES
+           ═══════════════════════════════════════════ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ─── Top Navbar ─── */
+        .chat-navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            height: 60px;
+            z-index: 100;
+        }
+
+        .chat-navbar .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .chat-navbar .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .chat-navbar .nav-actions a,
+        .chat-navbar .nav-actions button {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .chat-navbar .nav-actions a:hover,
+        .chat-navbar .nav-actions button:hover {
+            color: #e2e8f0;
+        }
+
+        /* ─── Main Layout ─── */
+        .chat-container {
+            display: flex;
+            height: calc(100vh - 60px);
+        }
+
+        /* ─── Rooms Sidebar ─── */
+        .rooms-panel {
+            width: 340px;
+            min-width: 340px;
+            background: #1e293b;
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+        }
+
+        .rooms-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .rooms-header h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: 12px;
+        }
+
+        .rooms-search {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.04);
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .rooms-search:focus {
+            border-color: #6366f1;
+        }
+
+        .rooms-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+        }
+
+        .rooms-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .rooms-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .rooms-list::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+
+        .room-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .room-item:hover {
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        .room-item.active {
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .room-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .online-dot {
+            width: 10px;
+            height: 10px;
+            background: #22c55e;
+            border-radius: 50%;
+            border: 2px solid #1e293b;
+            position: absolute;
+            bottom: 0;
+            right: 0;
+        }
+
+        .online-dot.offline {
+            background: #64748b;
+        }
+
+        .room-info {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .room-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #f1f5f9;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .room-job {
+            font-size: 0.75rem;
+            color: #8b5cf6;
+            margin-top: 2px;
+        }
+
+        .room-last-msg {
+            font-size: 0.78rem;
+            color: #64748b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 4px;
+        }
+
+        .room-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .room-time {
+            font-size: 0.7rem;
+            color: #64748b;
+        }
+
+        .unread-badge {
+            background: #6366f1;
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 6px;
+        }
+
+        .room-empty-state {
+            text-align: center;
+            padding: 40px 24px;
+            color: #64748b;
+        }
+
+        .room-empty-state .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        /* ─── Chat Panel ─── */
+        .chat-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #0f172a;
+        }
+
+        /* ─── Chat Header ─── */
+        .chat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 24px;
+            background: #1e293b;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            min-height: 64px;
+        }
+
+        .chat-header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-header-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+        }
+
+        .chat-header-info h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #f1f5f9;
+        }
+
+        .chat-header-info .status-text {
+            font-size: 0.75rem;
+            color: #22c55e;
+        }
+
+        .chat-header-info .status-text.offline {
+            color: #64748b;
+        }
+
+        .chat-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chat-header-actions button {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #94a3b8;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .chat-header-actions button:hover {
+            background: rgba(99, 102, 241, 0.15);
+            color: #e2e8f0;
+        }
+
+        /* ─── Conversation Status Badge ─── */
+        .conv-status-badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .conv-status-badge.in_progress {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+        }
+
+        .conv-status-badge.interview_scheduled {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+        }
+
+        .conv-status-badge.selected {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+        }
+
+        .conv-status-badge.rejected {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+
+        /* ─── Messages Area ─── */
+        .messages-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .messages-area::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .messages-area::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .messages-area::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+
+        .msg-wrapper {
+            display: flex;
+            flex-direction: column;
+            max-width: 65%;
+            animation: msgFadeIn 0.3s ease;
+        }
+
+        @keyframes msgFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .msg-wrapper.sent {
+            align-self: flex-end;
+            align-items: flex-end;
+        }
+
+        .msg-wrapper.received {
+            align-self: flex-start;
+            align-items: flex-start;
+        }
+
+        .msg-bubble {
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            word-wrap: break-word;
+            position: relative;
+        }
+
+        .msg-wrapper.sent .msg-bubble {
+            background: linear-gradient(135deg, #6366f1, #7c3aed);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .msg-wrapper.received .msg-bubble {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom-left-radius: 4px;
+        }
+
+        .msg-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 4px;
+            padding: 0 4px;
+        }
+
+        .msg-time {
+            font-size: 0.68rem;
+            color: #64748b;
+        }
+
+        .msg-seen {
+            font-size: 0.7rem;
+            color: #6366f1;
+        }
+
+        /* System messages */
+        .msg-system {
+            align-self: center;
+            max-width: 80%;
+            text-align: center;
+            padding: 10px 20px;
+            background: rgba(99, 102, 241, 0.08);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            border-radius: 12px;
+            font-size: 0.8rem;
+            color: #a5b4fc;
+            margin: 12px 0;
+        }
+
+        /* Interview messages */
+        .msg-interview {
+            align-self: center;
+            max-width: 80%;
+            padding: 16px 24px;
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 14px;
+            text-align: center;
+            margin: 12px 0;
+        }
+
+        .msg-interview .interview-text {
+            font-size: 0.88rem;
+            color: #fbbf24;
+            margin-bottom: 10px;
+        }
+
+        .msg-interview .interview-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .msg-interview .interview-actions button {
+            padding: 6px 16px;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .btn-confirm-interview {
+            background: #22c55e;
+            color: white;
+        }
+
+        .btn-confirm-interview:hover {
+            background: #16a34a;
+        }
+
+        .btn-reschedule-interview {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+        }
+
+        .btn-reschedule-interview:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* File messages */
+        .msg-file {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin-top: 6px;
+            text-decoration: none;
+            color: #a5b4fc;
+            transition: background 0.2s;
+        }
+
+        .msg-file:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .msg-file-icon {
+            font-size: 1.3rem;
+        }
+
+        .msg-file-name {
+            font-size: 0.82rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Typing indicator */
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            padding: 12px 18px;
+            background: #1e293b;
+            border-radius: 16px;
+            border-bottom-left-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+        .typing-indicator.visible {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .typing-dot {
+            width: 7px;
+            height: 7px;
+            background: #64748b;
+            border-radius: 50%;
+            animation: typingAnim 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typingAnim {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(0.8);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* ─── Input Area ─── */
+        .chat-input-area {
+            padding: 16px 24px;
+            background: #1e293b;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+        }
+
+        .input-actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        .input-actions button {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255, 255, 255, 0.05);
+            color: #94a3b8;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .input-actions button:hover {
+            background: rgba(99, 102, 241, 0.15);
+            color: #a5b4fc;
+        }
+
+        .chat-input-field {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.04);
+            color: #e2e8f0;
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            resize: none;
+            max-height: 120px;
+            min-height: 44px;
+            line-height: 1.4;
+            transition: border-color 0.2s;
+        }
+
+        .chat-input-field:focus {
+            border-color: #6366f1;
+        }
+
+        .send-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, #6366f1, #7c3aed);
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.4;
+            cursor: default;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* ─── No Chat Selected ─── */
+        .no-chat-selected {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+        }
+
+        .no-chat-selected .empty-chat-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .no-chat-selected h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .no-chat-selected p {
+            font-size: 0.85rem;
+            color: #475569;
+        }
+
+        /* ─── Emoji Picker ─── */
+        .emoji-picker-popup {
+            display: none;
+            position: absolute;
+            bottom: 80px;
+            left: 24px;
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            z-index: 200;
+            width: 280px;
+        }
+
+        .emoji-picker-popup.visible {
+            display: block;
+        }
+
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .emoji-grid button {
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: transparent;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background 0.15s;
+        }
+
+        .emoji-grid button:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* ─── Interview Modal ─── */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 300;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.visible {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 32px;
+            width: 420px;
+            max-width: 90vw;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-content h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: 20px;
+        }
+
+        .modal-content label {
+            font-size: 0.82rem;
+            color: #94a3b8;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .modal-content input[type="datetime-local"] {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.04);
+            color: #e2e8f0;
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            margin-bottom: 20px;
+        }
+
+        .modal-content input[type="datetime-local"]:focus {
+            border-color: #6366f1;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .modal-actions button {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .btn-modal-cancel {
+            background: rgba(255, 255, 255, 0.06);
+            color: #94a3b8;
+        }
+
+        .btn-modal-cancel:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-modal-confirm {
+            background: linear-gradient(135deg, #6366f1, #7c3aed);
+            color: white;
+        }
+
+        .btn-modal-confirm:hover {
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        /* ─── Status Dropdown ─── */
+        .status-dropdown {
+            display: none;
+            position: absolute;
+            top: 60px;
+            right: 24px;
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 8px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            z-index: 200;
+            min-width: 200px;
+        }
+
+        .status-dropdown.visible {
+            display: block;
+        }
+
+        .status-dropdown button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 10px 14px;
+            background: transparent;
+            border: none;
+            color: #e2e8f0;
+            font-size: 0.82rem;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background 0.15s;
+        }
+
+        .status-dropdown button:hover {
+            background: rgba(99, 102, 241, 0.12);
+        }
+
+        /* ─── File upload hidden input ─── */
+        #fileUploadInput {
+            display: none;
+        }
+
+        /* ─── Responsive ─── */
+        .rooms-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .rooms-panel {
+                position: fixed;
+                left: 0;
+                top: 60px;
+                height: calc(100vh - 60px);
+                z-index: 90;
+                transform: translateX(-100%);
+            }
+
+            .rooms-panel.open {
+                transform: translateX(0);
+            }
+
+            .rooms-toggle {
+                display: block;
+            }
+
+            .msg-wrapper {
+                max-width: 85%;
+            }
+        }
+
+        /* ─── Date separator ─── */
+        .date-separator {
+            text-align: center;
+            padding: 16px 0 8px;
+            font-size: 0.72rem;
+            color: #475569;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ─── Toast ─── */
+        .chat-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: white;
+            z-index: 9999;
+            animation: toastIn 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .chat-toast.success {
+            background: #059669;
+        }
+
+        .chat-toast.error {
+            background: #dc2626;
+        }
+
+        .chat-toast.info {
+            background: #6366f1;
+        }
+
+        @keyframes toastIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="chat-navbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+            <button class="rooms-toggle" onclick="toggleRoomsPanel()" id="roomsToggle">☰</button>
+            <a href="/" class="brand">💼 HireHub Chat</a>
+        </div>
+        <div class="nav-actions">
+            <a href="/" id="dashboardLink">Dashboard</a>
+            <button onclick="handleLogout()">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="chat-container">
+        <!-- Rooms Sidebar -->
+        <div class="rooms-panel" id="roomsPanel">
+            <div class="rooms-header">
+                <h2>💬 Conversations</h2>
+                <input type="text" class="rooms-search" id="roomsSearch" placeholder="Search conversations..."
+                    oninput="filterRooms()">
+            </div>
+            <div class="rooms-list" id="roomsList">
+                <div class="room-empty-state" id="roomsEmpty">
+                    <div class="empty-icon">💬</div>
+                    <p>No conversations yet.<br>Chats appear when you're shortlisted for a job.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Panel -->
+        <div class="chat-panel" id="chatPanel">
+            <!-- No chat selected state -->
+            <div class="no-chat-selected" id="noChatSelected">
+                <div class="empty-chat-icon">💬</div>
+                <h3>Select a conversation</h3>
+                <p>Choose a chat from the sidebar to start messaging</p>
+            </div>
+
+            <!-- Active chat view (hidden by default) -->
+            <div id="activeChatView" style="display:none;flex-direction:column;height:100%;">
+                <!-- Chat Header -->
+                <div class="chat-header" style="position:relative;">
+                    <div class="chat-header-left">
+                        <div class="chat-header-avatar" id="chatAvatar">?</div>
+                        <div class="chat-header-info">
+                            <h3 id="chatPartnerName">Recruiter Name</h3>
+                            <span class="status-text" id="chatPartnerStatus">Offline</span>
+                        </div>
+                    </div>
+                    <div class="chat-header-actions" id="chatHeaderActions">
+                        <span class="conv-status-badge" id="convStatusBadge"></span>
+                        <!-- Company-only actions injected via JS -->
+                    </div>
+
+                    <!-- Status Dropdown -->
+                    <div class="status-dropdown" id="statusDropdown">
+                        <button onclick="changeConvStatus('in_progress')">📝 In Progress</button>
+                        <button onclick="changeConvStatus('interview_scheduled')">📅 Interview Scheduled</button>
+                        <button onclick="changeConvStatus('selected')">✅ Selected</button>
+                        <button onclick="changeConvStatus('rejected')">❌ Rejected</button>
+                    </div>
+                </div>
+
+                <!-- Messages -->
+                <div class="messages-area" id="messagesArea">
+                    <!-- Messages rendered here -->
+                </div>
+
+                <!-- Typing indicator -->
+                <div class="typing-indicator" id="typingIndicator">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="chat-input-area" style="position:relative;">
+                    <div class="input-actions">
+                        <button onclick="toggleEmojiPicker()" title="Emoji">😊</button>
+                        <button onclick="document.getElementById('fileUploadInput').click()"
+                            title="Attach file">📎</button>
+                    </div>
+                    <textarea class="chat-input-field" id="messageInput" placeholder="Type a message..." rows="1"
+                        onkeydown="handleInputKeydown(event)" oninput="handleInputTyping()"></textarea>
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()" disabled title="Send">➤</button>
+                    <input type="file" id="fileUploadInput" onchange="handleFileUpload(event)"
+                        accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg,.gif,.zip,.pptx,.xlsx">
+
+                    <!-- Emoji Picker -->
+                    <div class="emoji-picker-popup" id="emojiPicker">
+                        <div class="emoji-grid" id="emojiGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interview Modal -->
+    <div class="modal-overlay" id="interviewModal">
+        <div class="modal-content">
+            <h3>📅 Schedule Interview</h3>
+            <label for="interviewDateTime">Select Date & Time</label>
+            <input type="datetime-local" id="interviewDateTime">
+            <div class="modal-actions">
+                <button class="btn-modal-cancel" onclick="closeInterviewModal()">Cancel</button>
+                <button class="btn-modal-confirm" onclick="submitInterview()">Schedule</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reschedule Modal -->
+    <div class="modal-overlay" id="rescheduleModal">
+        <div class="modal-content">
+            <h3>🔄 Propose New Time</h3>
+            <label for="rescheduleDateTime">Select new Date & Time</label>
+            <input type="datetime-local" id="rescheduleDateTime">
+            <div class="modal-actions">
+                <button class="btn-modal-cancel" onclick="closeRescheduleModal()">Cancel</button>
+                <button class="btn-modal-confirm" onclick="submitReschedule()">Propose</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Socket.io Client -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/chat.js"></script>
+</body>
+
+</html>

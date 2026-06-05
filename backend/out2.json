@@ -1,0 +1,52 @@
+[
+  {
+    "_id": "69a72a08747a46833e21e966",
+    "companyId": {
+      "_id": "69a72a08747a46833e21e95e",
+      "name": "Byju's",
+      "email": "jobs@byjus.com"
+    },
+    "title": "Full Stack Developer",
+    "description": "Build and maintain scalable web applications using modern JavaScript frameworks. Work on both frontend and backend systems.",
+    "requirements": [
+      "React or Vue.js",
+      "Node.js and Express",
+      "SQL and NoSQL databases",
+      "3+ years experience"
+    ],
+    "salary": "₹12,00,000 – ₹18,00,000",
+    "location": "Bengaluru, India",
+    "category": "Technology",
+    "type": "Full-time",
+    "deadline": "2026-06-30T00:00:00.000Z",
+    "status": "active",
+    "__v": 0,
+    "createdAt": "2026-03-03T18:35:52.194Z",
+    "updatedAt": "2026-03-03T18:35:52.194Z"
+  },
+  {
+    "_id": "69a72a08747a46833e21e967",
+    "companyId": {
+      "_id": "69a72a07747a46833e21e942",
+      "name": "Infosys Limited",
+      "email": "careers@infosys.com"
+    },
+    "title": "Frontend Engineer (React)",
+    "description": "Create delightful user interfaces with React and TypeScript. Translate Figma designs into pixel-perfect, accessible web experiences.",
+    "requirements": [
+      "Strong React & TypeScript",
+      "CSS/SASS expertise",
+      "REST & GraphQL APIs",
+      "Unit testing"
+    ],
+    "salary": "₹10,00,000 – ₹15,00,000",
+    "location": "Hyderabad, India",
+    "category": "Technology",
+    "type": "Full-time",
+    "deadline": "2026-05-15T00:00:00.000Z",
+    "status": "active",
+    "__v": 0,
+    "createdAt": "2026-03-03T18:35:52.194Z",
+    "updatedAt": "2026-03-03T18:35:52.194Z"
+  }
+]

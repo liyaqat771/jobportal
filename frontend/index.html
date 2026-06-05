@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="HireHub — The smartest campus recruitment platform. Connect with top companies, discover internships, and land your first opportunity.">
+    <title>HireHub — Find Your Dream Career</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/enhancements.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="./index.html" class="nav-logo">
+                <div class="logo-icon">H</div>
+                HireHub
+            </a>
+            <div class="nav-links">
+                <a href="./jobs.html">Browse Jobs</a>
+                <a href="./cv-builder.html">CV Builder</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#categories">Categories</a>
+                <a href="#testimonials">Testimonials</a>
+            </div>
+            <div class="nav-actions" id="navActions">
+                <button class="sidebar-toggle-btn" id="sidebarToggle" onclick="openSidebar()" aria-label="Open menu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </button>
+            </div>
+            <div class="nav-hamburger" id="navHamburger" onclick="toggleMobileNav()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE NAV -->
+    <div class="mobile-nav-overlay" id="mobileOverlay" onclick="toggleMobileNav()"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-close" onclick="toggleMobileNav()">✕</div>
+        <div class="mobile-nav-links">
+            <a href="./jobs.html" onclick="toggleMobileNav()">Browse Jobs</a>
+            <a href="./cv-builder.html" onclick="toggleMobileNav()">CV Builder</a>
+            <a href="#how-it-works" onclick="toggleMobileNav()">How It Works</a>
+            <a href="#categories" onclick="toggleMobileNav()">Categories</a>
+            <a href="#testimonials" onclick="toggleMobileNav()">Testimonials</a>
+        </div>
+        <div class="mobile-nav-actions">
+            <a href="./login.html" class="btn btn-secondary">Log In</a>
+            <a href="./register.html" class="btn btn-primary">Get Started</a>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    120+ jobs added this week
+                </div>
+                <h1>
+                    Find Your Next<br>
+                    <span class="highlight">Dream Career</span>
+                </h1>
+                <p class="hero-description">
+                    Connect with top companies, discover opportunities that match your skills,
+                    and take the next step in your professional journey.
+                </p>
+                <div class="hero-actions">
+                    <a href="./register.html?role=student_only" class="btn btn-primary btn-lg">
+                        🚀 Get Started Free
+                    </a>
+                    <a href="./jobs.html" class="btn btn-secondary btn-lg">
+                        Browse Jobs
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="stat-number">84+</div>
+                        <div class="stat-label">Active Jobs</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Companies</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="stat-number">340+</div>
+                        <div class="stat-label">Students Placed</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-card-stack">
+                    <!-- Back card for 3D depth -->
+                    <div class="hero-back-card"></div>
+
+                    <!-- Floating accent badges removed to clean up design -->
+
+                    <!-- Main job card preview -->
+                    <div class="hero-main-card">
+                        <div class="hero-card-stripe"></div>
+                        <div class="hero-card-shimmer"></div>
+                        <div class="card-header">
+                            <div class="card-company-info">
+                                <div class="card-company-logo">W</div>
+                                <div>
+                                    <div class="card-company-name">Wipro</div>
+                                    <div class="card-company-location">Bangalore, India</div>
+                                </div>
+                            </div>
+                            <span class="card-badge-new">NEW</span>
+                        </div>
+                        <div class="card-job-title">Senior Software Engineer</div>
+                        <div class="card-job-salary">₹10L - ₹18L / year</div>
+                        <div class="card-tags">
+                            <span class="card-tag">Full-time</span>
+                            <span class="card-tag">Remote</span>
+                            <span class="card-tag">React</span>
+                            <span class="card-tag">Node.js</span>
+                        </div>
+                        <div class="hero-stats-mini">
+                            <div class="mini-stat">
+                                <span class="mini-stat-number">52</span>
+                                <span class="mini-stat-label">Profile Views</span>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="mini-stat-number">76%</span>
+                                <span class="mini-stat-label">Match Score</span>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="mini-stat-number mini-stat-up">↑ 12%</span>
+                                <span class="mini-stat-label">This Week</span>
+                            </div>
+                        </div>
+                        <button class="card-apply-btn">Apply Now →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUSTED BY -->
+    <section class="trusted-section">
+        <div class="container">
+            <div class="section-label">Trusted by leading companies</div>
+            <div class="trusted-logos">
+                <span class="trusted-logo">Wipro</span>
+                <span class="trusted-logo">TCS</span>
+                <span class="trusted-logo">Deloitte</span>
+                <span class="trusted-logo">Infosys</span>
+                <span class="trusted-logo">Tech Mahindra</span>
+                <span class="trusted-logo">HCL</span>
+                <span class="trusted-logo">Cognizant</span>
+                <!-- Duplicated for seamless marquee scroll effect -->
+                <span class="trusted-logo" aria-hidden="true">Wipro</span>
+                <span class="trusted-logo" aria-hidden="true">TCS</span>
+                <span class="trusted-logo" aria-hidden="true">Deloitte</span>
+                <span class="trusted-logo" aria-hidden="true">Infosys</span>
+                <span class="trusted-logo" aria-hidden="true">Tech Mahindra</span>
+                <span class="trusted-logo" aria-hidden="true">HCL</span>
+                <span class="trusted-logo" aria-hidden="true">Cognizant</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section how-it-works fade-in" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Your dream job is just three simple steps away</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-icon">
+                        <span>📝</span>
+                        <span class="step-number">1</span>
+                    </div>
+                    <h3>Create Your Profile</h3>
+                    <p>Sign up and build your professional profile with your skills, education, and experience.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">
+                        <span>🔍</span>
+                        <span class="step-number">2</span>
+                    </div>
+                    <h3>Discover Opportunities</h3>
+                    <p>Browse thousands of curated job listings filtered by your preferences and qualifications.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">
+                        <span>🎯</span>
+                        <span class="step-number">3</span>
+                    </div>
+                    <h3>Apply & Get Hired</h3>
+                    <p>Apply with one click, track your applications in real-time, and land your dream role.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED JOBS -->
+    <section class="section featured-jobs fade-in" id="jobs">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Opportunities</h2>
+                <p>Hand-picked jobs from top companies hiring right now</p>
+            </div>
+            <div class="jobs-grid" id="featuredJobsGrid">
+                <!-- Loading state -->
+                <div style="grid-column: 1 / -1; display: flex; justify-content: center; padding: 40px;">
+                    <span style="font-size: 1.2rem; color: var(--gray-500);">Loading featured jobs...</span>
+                </div>
+            </div>
+            <div class="view-all-jobs">
+                <a href="./jobs.html" class="btn btn-secondary btn-lg">View All Jobs →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section categories-section fade-in" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Popular Categories</h2>
+                <p>Explore jobs across different industries and domains</p>
+            </div>
+            <div class="categories-grid">
+                <a href="./jobs.html?category=Technology" class="category-card">
+                    <div class="category-icon" style="background: #eef2ff; color: #4f46e5;">
+                        💻
+                    </div>
+                    <h3>Technology</h3>
+                    <p>32 open positions</p>
+                </a>
+                <a href="./jobs.html?category=Business %26 Finance" class="category-card">
+                    <div class="category-icon" style="background: #fef3c7; color: #d97706;">
+                        📊
+                    </div>
+                    <h3>Business & Finance</h3>
+                    <p>12 open positions</p>
+                </a>
+                <a href="./jobs.html?category=Design %26 Creative" class="category-card">
+                    <div class="category-icon" style="background: #fce7f3; color: #db2777;">
+                        🎨
+                    </div>
+                    <h3>Design & Creative</h3>
+                    <p>8 open positions</p>
+                </a>
+                <a href="./jobs.html?category=Marketing" class="category-card">
+                    <div class="category-icon" style="background: #dcfce7; color: #16a34a;">
+                        📈
+                    </div>
+                    <h3>Marketing</h3>
+                    <p>10 open positions</p>
+                </a>
+                <a href="./jobs.html?category=Engineering" class="category-card">
+                    <div class="category-icon" style="background: #e0f2fe; color: #0284c7;">
+                        🔬
+                    </div>
+                    <h3>Engineering</h3>
+                    <p>14 open positions</p>
+                </a>
+                <a href="./jobs.html?category=Education" class="category-card">
+                    <div class="category-icon" style="background: #f3e8ff; color: #9333ea;">
+                        📚
+                    </div>
+                    <h3>Education</h3>
+                    <p>4 open positions</p>
+                </a>
+                <a href="./jobs.html?category=Healthcare" class="category-card">
+                    <div class="category-icon" style="background: #fff7ed; color: #ea580c;">
+                        ⚕️
+                    </div>
+                    <h3>Healthcare</h3>
+                    <p>3 open positions</p>
+                </a>
+                <a href="./jobs.html?category=Government" class="category-card">
+                    <div class="category-icon" style="background: #ecfdf5; color: #059669;">
+                        🏛️
+                    </div>
+                    <h3>Government</h3>
+                    <p>1 open position</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section testimonials fade-in" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Users Say</h2>
+                <p>Thousands of students and companies trust HireHub</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"I landed my dream job at a top tech company within 2 weeks of signing
+                        up. The platform is incredibly intuitive and the job recommendations were spot on!"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" style="background: linear-gradient(135deg, #667eea, #764ba2);">R
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>Rahul Sharma</h4>
+                            <span>Software Engineer at Wipro</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"As a recruiter, HireHub has transformed how we hire. The quality of
+                        candidates is outstanding and the analytics dashboard gives us great insights."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" style="background: linear-gradient(135deg, #f093fb, #f5576c);">P
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>Priya Patel</h4>
+                            <span>HR Lead at Infosys</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"The internship section is a goldmine for fresh graduates. I found 3
+                        amazing internship offers and eventually got converted to a full-time role!"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">A
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>Ankit Verma</h4>
+                            <span>Data Analyst at Flipkart</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="section cta-section fade-in">
+        <div class="container">
+            <div class="cta-card">
+                <h2>Ready to Start Your Journey?</h2>
+                <p>Join 340+ students and 15+ companies already on HireHub</p>
+                <div class="cta-actions">
+                    <a href="./register.html" class="btn btn-lg btn-white">Sign Up as Student</a>
+                    <a href="./register.html" class="btn btn-lg btn-outline-white">Post a Job</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="./index.html" class="nav-logo">
+                        <div class="logo-icon">H</div>
+                        HireHub
+                    </a>
+                    <p>The smartest way to find your dream job or hire top talent. Connecting students with
+                        opportunities since 2024.</p>
+                    <div class="footer-socials">
+                        <a href="#">in</a>
+                        <a href="#">𝕏</a>
+                        <a href="#">ig</a>
+                        <a href="#">fb</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>For Students</h4>
+                    <ul>
+                        <li><a href="./jobs.html">Browse Jobs</a></li>
+                        <li><a href="#">Create Profile</a></li>
+                        <li><a href="#">Career Resources</a></li>
+                        <li><a href="./cv-builder.html">CV Builder</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>For Companies</h4>
+                    <ul>
+                        <li><a href="#">Post a Job</a></li>
+                        <li><a href="#">Browse Candidates</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 HireHub. All rights reserved.</span>
+                <span>
+                    <a href="#">Terms</a> · <a href="#">Privacy</a> · <a href="#">Cookies</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <!-- SIDEBAR PANEL -->
+    <aside class="app-sidebar" id="appSidebar">
+        <div class="sidebar-header">
+            <a href="./index.html" class="nav-logo">
+                <div class="logo-icon">H</div>
+                HireHub
+            </a>
+            <button class="sidebar-close-btn" onclick="closeSidebar()" aria-label="Close sidebar">&times;</button>
+        </div>
+
+        <!-- LOGGED OUT STATE -->
+        <div class="sidebar-auth" id="sidebarAuth">
+            <div class="sidebar-tabs">
+                <button class="sidebar-tab active" data-tab="login" onclick="switchSidebarTab('login')">Log In</button>
+                <button class="sidebar-tab" data-tab="signup" onclick="switchSidebarTab('signup')">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form class="sidebar-form" id="sidebarLoginForm">
+                <div class="sidebar-form-group">
+                    <label for="sidebarLoginEmail">Email</label>
+                    <input type="email" id="sidebarLoginEmail" placeholder="name@example.com" required />
+                </div>
+                <div class="sidebar-form-group">
+                    <label for="sidebarLoginPassword">Password</label>
+                    <input type="password" id="sidebarLoginPassword" placeholder="Enter your password" required />
+                </div>
+                <button type="submit" class="btn btn-primary sidebar-submit-btn">Log In</button>
+            </form>
+
+            <!-- Signup Form -->
+            <form class="sidebar-form" id="sidebarSignupForm" style="display:none;">
+                <div class="sidebar-form-group">
+                    <label for="sidebarSignupName">Full Name</label>
+                    <input type="text" id="sidebarSignupName" placeholder="Your full name" required />
+                </div>
+                <div class="sidebar-form-group">
+                    <label for="sidebarSignupEmail">Email</label>
+                    <input type="email" id="sidebarSignupEmail" placeholder="name@example.com" required />
+                </div>
+                <div class="sidebar-form-group">
+                    <label for="sidebarSignupPassword">Password</label>
+                    <input type="password" id="sidebarSignupPassword" placeholder="Create a password" required />
+                </div>
+                <div class="sidebar-form-group">
+                    <label for="sidebarSignupRole">I am a</label>
+                    <select id="sidebarSignupRole">
+                        <option value="student">Student</option>
+                        <option value="company">Company</option>
+                        <option value="college_admin">College Admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary sidebar-submit-btn">Create Account</button>
+            </form>
+        </div>
+
+        <!-- LOGGED IN STATE -->
+        <div class="sidebar-user" id="sidebarUser" style="display:none;">
+            <div class="sidebar-user-profile">
+                <div class="sidebar-avatar" id="sidebarAvatar">U</div>
+                <div class="sidebar-user-info">
+                    <h3 id="sidebarUserName">User</h3>
+                    <span class="sidebar-role-badge" id="sidebarRoleBadge">Student</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="./jobs.html" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">🔍</span> Browse Jobs
+                </a>
+                <div id="sidebarRoleLinks"></div>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-ghost sidebar-logout-btn" onclick="sidebarLogout()">🚪 Log Out</button>
+            </div>
+        </div>
+    </aside>
+
+    <script src="./js/main.js"></script>
+</body>
+
+</html>

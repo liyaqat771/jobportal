@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Build a stunning, professional CV with HireHub's free CV Builder. Fill in your details and export a polished PDF — all in minutes.">
+    <title>CV Builder — HireHub</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/enhancements.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="./index.html" class="nav-logo">
+                <div class="logo-icon">H</div>
+                HireHub
+            </a>
+            <div class="nav-links">
+                <a href="./jobs.html">Browse Jobs</a>
+                <a href="./cv-builder.html" class="active">CV Builder</a>
+            </div>
+            <div class="nav-actions">
+                <a href="./login.html" class="btn btn-ghost btn-sm" id="loginBtn">Log In</a>
+                <a href="./register.html" class="btn btn-primary btn-sm" id="registerBtn">Get Started</a>
+                <button class="btn btn-ghost btn-sm" id="logoutBtn" style="display:none;" onclick="logout()">Log
+                    Out</button>
+            </div>
+            <div class="nav-hamburger" id="navHamburger" onclick="toggleMobileNav()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE NAV -->
+    <div class="mobile-nav-overlay" id="mobileOverlay" onclick="toggleMobileNav()"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-close" onclick="toggleMobileNav()">✕</div>
+        <div class="mobile-nav-links">
+            <a href="./jobs.html" onclick="toggleMobileNav()">Browse Jobs</a>
+            <a href="./cv-builder.html" onclick="toggleMobileNav()">CV Builder</a>
+        </div>
+        <div class="mobile-nav-actions">
+            <a href="./login.html" class="btn btn-secondary">Log In</a>
+            <a href="./register.html" class="btn btn-primary">Get Started</a>
+        </div>
+    </div>
+
+    <!-- CV BUILDER MAIN -->
+    <main class="cvb-page">
+        <div class="cvb-container">
+
+            <!-- Top Bar: Breadcrumb + Actions -->
+            <div class="cvb-topbar">
+                <div class="cvb-breadcrumb">
+                    <a href="./index.html">Home</a>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                    <span>CV Builder</span>
+                </div>
+                <div class="cvb-action-buttons" id="cvActionBar">
+                    <button class="cvb-btn cvb-btn-ghost" id="btnClearCV" onclick="clearCV()" title="Clear all fields">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                            </path>
+                        </svg>
+                        Clear
+                    </button>
+                    <button class="cvb-btn cvb-btn-outline" id="btnSaveCV" onclick="saveCV()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                            <polyline points="7 3 7 8 15 8"></polyline>
+                        </svg>
+                        Save
+                    </button>
+                    <button class="cvb-btn cvb-btn-primary" id="btnDownloadPDF" onclick="downloadPDF()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Download PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hero Banner -->
+            <div class="cvb-hero">
+                <div class="cvb-hero-content">
+                    <h1>Build your professional CV</h1>
+                    <p>Fill in your details and download a beautifully formatted PDF — ready to impress employers.</p>
+                </div>
+                <div class="cvb-hero-visual">
+                    <div class="cvb-hero-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Builder Layout -->
+            <div class="cvb-layout">
+
+                <!-- LEFT: Tabbed Form -->
+                <div class="cvb-form-panel">
+                    <div class="cvb-section-tabs">
+                        <button class="cvb-section-tab active" data-tab="personal" onclick="switchTab('personal')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            Personal
+                        </button>
+                        <button class="cvb-section-tab" data-tab="education" onclick="switchTab('education')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z">
+                                </path>
+                                <path d="M6 12v5c0 2 3 4 6 4s6-2 6-4v-5"></path>
+                            </svg>
+                            Education
+                        </button>
+                        <button class="cvb-section-tab" data-tab="experience" onclick="switchTab('experience')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            </svg>
+                            Experience
+                        </button>
+                        <button class="cvb-section-tab" data-tab="skills" onclick="switchTab('skills')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                </polygon>
+                            </svg>
+                            Skills
+                        </button>
+                        <button class="cvb-section-tab" data-tab="projects" onclick="switchTab('projects')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z">
+                                </path>
+                            </svg>
+                            Projects
+                        </button>
+                        <button class="cvb-section-tab" data-tab="certifications" onclick="switchTab('certifications')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="8" r="7"></circle>
+                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                            </svg>
+                            Certs
+                        </button>
+                    </div>
+
+                    <!-- Personal Info Tab -->
+                    <div class="cvb-tab-body active" id="tab-personal">
+                        <div class="cvb-tab-title">
+                            <h3>Personal Information</h3>
+                            <p>Start with the basics — your name, contact, and a short professional summary.</p>
+                        </div>
+                        <div class="cvb-field">
+                            <label for="cv-fullName">Full Name</label>
+                            <input type="text" id="cv-fullName" placeholder="e.g. Rahul Sharma"
+                                oninput="updatePreview()">
+                        </div>
+                        <div class="cvb-field-row">
+                            <div class="cvb-field">
+                                <label for="cv-email">Email</label>
+                                <input type="email" id="cv-email" placeholder="you@email.com" oninput="updatePreview()">
+                            </div>
+                            <div class="cvb-field">
+                                <label for="cv-phone">Phone</label>
+                                <input type="tel" id="cv-phone" placeholder="+91 98765 43210" oninput="updatePreview()">
+                            </div>
+                        </div>
+                        <div class="cvb-field-row">
+                            <div class="cvb-field">
+                                <label for="cv-location">Location</label>
+                                <input type="text" id="cv-location" placeholder="Bangalore, India"
+                                    oninput="updatePreview()">
+                            </div>
+                            <div class="cvb-field">
+                                <label for="cv-linkedIn">LinkedIn</label>
+                                <input type="url" id="cv-linkedIn" placeholder="linkedin.com/in/yourname"
+                                    oninput="updatePreview()">
+                            </div>
+                        </div>
+                        <div class="cvb-field">
+                            <label for="cv-portfolio">Portfolio / Website</label>
+                            <input type="url" id="cv-portfolio" placeholder="https://yoursite.com"
+                                oninput="updatePreview()">
+                        </div>
+                        <div class="cvb-field">
+                            <label for="cv-summary">Professional Summary</label>
+                            <textarea id="cv-summary" rows="4"
+                                placeholder="A brief summary of your professional background and goals..."
+                                oninput="updatePreview()"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Education Tab -->
+                    <div class="cvb-tab-body" id="tab-education">
+                        <div class="cvb-tab-title">
+                            <h3>Education</h3>
+                            <p>Add your academic qualifications — degrees, institutions, and grades.</p>
+                        </div>
+                        <div id="education-entries"></div>
+                        <button class="cvb-add-entry-btn" onclick="addEntry('education')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Education
+                        </button>
+                    </div>
+
+                    <!-- Experience Tab -->
+                    <div class="cvb-tab-body" id="tab-experience">
+                        <div class="cvb-tab-title">
+                            <h3>Experience</h3>
+                            <p>Include internships, full-time roles, and freelance work.</p>
+                        </div>
+                        <div id="experience-entries"></div>
+                        <button class="cvb-add-entry-btn" onclick="addEntry('experience')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Experience
+                        </button>
+                    </div>
+
+                    <!-- Skills Tab -->
+                    <div class="cvb-tab-body" id="tab-skills">
+                        <div class="cvb-tab-title">
+                            <h3>Skills</h3>
+                            <p>Highlight your technical and soft skills.</p>
+                        </div>
+                        <div class="cvb-field">
+                            <label for="cv-skills-input">Add a Skill</label>
+                            <div class="cvb-skill-input-wrap">
+                                <input type="text" id="cv-skills-input" placeholder="e.g. JavaScript"
+                                    onkeydown="if(event.key==='Enter'){event.preventDefault();addSkill();}">
+                                <button class="cvb-btn cvb-btn-primary cvb-btn-sm" onclick="addSkill()">Add</button>
+                            </div>
+                        </div>
+                        <div class="cvb-skills-cloud" id="skills-cloud"></div>
+                    </div>
+
+                    <!-- Projects Tab -->
+                    <div class="cvb-tab-body" id="tab-projects">
+                        <div class="cvb-tab-title">
+                            <h3>Projects</h3>
+                            <p>Showcase personal or academic projects with links and tech stacks.</p>
+                        </div>
+                        <div id="projects-entries"></div>
+                        <button class="cvb-add-entry-btn" onclick="addEntry('projects')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Project
+                        </button>
+                    </div>
+
+                    <!-- Certifications Tab -->
+                    <div class="cvb-tab-body" id="tab-certifications">
+                        <div class="cvb-tab-title">
+                            <h3>Certifications</h3>
+                            <p>List professional certifications and awards.</p>
+                        </div>
+                        <div id="certifications-entries"></div>
+                        <button class="cvb-add-entry-btn" onclick="addEntry('certifications')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Certification
+                        </button>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Live Preview -->
+                <div class="cvb-preview-panel">
+                    <div class="cvb-preview-header">
+                        <div class="cvb-preview-dot"></div>
+                        <span>Live Preview</span>
+                    </div>
+                    <div class="cvb-preview-frame" id="cvPreviewWrapper">
+                        <div class="cv-preview" id="cvPreview">
+                            <!-- Filled dynamically by JS -->
+                            <div class="cv-preview-empty">
+                                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+                                    style="color: #c7d2fe;">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <p>Start filling the form to see<br>your CV come to life</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="./index.html" class="nav-logo">
+                        <div class="logo-icon">H</div>
+                        HireHub
+                    </a>
+                    <p>The smartest way to find your dream job or hire top talent.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>For Students</h4>
+                    <ul>
+                        <li><a href="./jobs.html">Browse Jobs</a></li>
+                        <li><a href="./cv-builder.html">CV Builder</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>For Companies</h4>
+                    <ul>
+                        <li><a href="#">Post a Job</a></li>
+                        <li><a href="#">Browse Candidates</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 HireHub. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/cv-builder.js"></script>
+</body>
+
+</html>

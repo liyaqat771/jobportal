@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="HireHub Company Dashboard — Manage your job postings, track applications, and grow your team.">
+    <title>Dashboard — HireHub</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/enhancements.css">
+    <link rel="stylesheet" href="./css/dashboard-enhancements.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="/" class="nav-logo">
+                    <div class="logo-icon">H</div>
+                    HireHub
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="sidebar-link active" data-view="dashboard" onclick="switchView('dashboard', this)">
+                    <span class="sidebar-icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="#" class="sidebar-link" data-view="jobs" onclick="switchView('jobs', this)">
+                    <span class="sidebar-icon">💼</span>
+                    My Jobs
+                </a>
+                <a href="#" class="sidebar-link" data-view="applications" onclick="switchView('applications', this)">
+                    <span class="sidebar-icon">📋</span>
+                    Applications
+                </a>
+                <a href="/chat" class="sidebar-link" data-view="messages">
+                    <span class="sidebar-icon">💬</span>
+                    Messages
+                    <span class="chat-badge" id="sidebarChatBadge"
+                        style="display:none;background:#6366f1;color:#fff;font-size:0.65rem;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;margin-left:auto;padding:0 5px;"></span>
+                </a>
+                <a href="#" class="sidebar-link" data-view="profile" onclick="switchView('profile', this)">
+                    <span class="sidebar-icon">🏢</span>
+                    Company Profile
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="sidebar-link logout-btn" onclick="handleLogout()">
+                    <span class="sidebar-icon">🚪</span>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Top Bar -->
+            <header class="dashboard-topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-btn" onclick="toggleSidebar()">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <div>
+                        <h1 class="topbar-title" id="pageTitle">Dashboard</h1>
+                        <p class="topbar-subtitle" id="welcomeMsg">Welcome back!</p>
+                    </div>
+                </div>
+                <div class="topbar-right" style="display:flex;align-items:center;gap:14px;">
+                    <a href="/chat" style="position:relative;text-decoration:none;font-size:1.2rem;" title="Messages">
+                        💬
+                        <span id="topbarChatBadge"
+                            style="display:none;position:absolute;top:-6px;right:-8px;background:#ef4444;color:#fff;font-size:0.6rem;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 4px;"></span>
+                    </a>
+                    <div class="topbar-avatar" id="avatarInitial">C</div>
+                </div>
+            </header>
+
+            <!-- ============================== -->
+            <!-- DASHBOARD VIEW -->
+            <!-- ============================== -->
+            <section class="dashboard-view active" id="view-dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card stat-card-blue">
+                        <div class="stat-card-icon">💼</div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-number" id="statTotalJobs">0</span>
+                            <span class="stat-card-label">Total Jobs</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-green">
+                        <div class="stat-card-icon">✅</div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-number" id="statActiveJobs">0</span>
+                            <span class="stat-card-label">Active Jobs</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-purple">
+                        <div class="stat-card-icon">📋</div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-number" id="statApplications">0</span>
+                            <span class="stat-card-label">Applications</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-orange">
+                        <div class="stat-card-icon">⭐</div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-number" id="statShortlisted">0</span>
+                            <span class="stat-card-label">Shortlisted</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-red">
+                        <div class="stat-card-icon">⏰</div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-number" id="statExpiredJobs">0</span>
+                            <span class="stat-card-label">Expired Jobs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Jobs -->
+                <div class="dashboard-card">
+                    <div class="dashboard-card-header">
+                        <h2>Recent Job Postings</h2>
+                        <button class="btn btn-primary btn-sm"
+                            onclick="switchView('jobs', document.querySelector('[data-view=jobs]'))">View All</button>
+                    </div>
+                    <div class="dashboard-table-wrapper">
+                        <table class="dashboard-table" id="recentJobsTable">
+                            <thead>
+                                <tr>
+                                    <th>Job Title</th>
+                                    <th>Type</th>
+                                    <th>Location</th>
+                                    <th>Applications</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentJobsBody">
+                                <tr>
+                                    <td colspan="5" class="empty-state">No jobs posted yet. Start by posting your first
+                                        job!</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Recent Applications -->
+                <div class="dashboard-card">
+                    <div class="dashboard-card-header">
+                        <h2>Recent Applications</h2>
+                        <button class="btn btn-primary btn-sm"
+                            onclick="switchView('applications', document.querySelector('[data-view=applications]'))">View
+                            All</button>
+                    </div>
+                    <div class="dashboard-table-wrapper">
+                        <table class="dashboard-table" id="recentAppsTable">
+                            <thead>
+                                <tr>
+                                    <th>Applicant</th>
+                                    <th>Job Position</th>
+                                    <th>Applied Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentAppsBody">
+                                <tr>
+                                    <td colspan="4" class="empty-state">No applications received yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================== -->
+            <!-- MY JOBS VIEW -->
+            <!-- ============================== -->
+            <section class="dashboard-view" id="view-jobs">
+                <div class="view-header">
+                    <h2>My Job Postings</h2>
+                    <div style="display: flex; gap: 12px; align-items: center;">
+                        <select id="jobStatusFilter" class="filter-select" onchange="filterMyJobs()">
+                            <option value="all">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="expired">Expired</option>
+                            <option value="archived">Archived</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="openJobModal()">
+                            ＋ Post New Job
+                        </button>
+                    </div>
+                </div>
+                <div class="jobs-list" id="jobsList">
+                    <div class="empty-state-box">
+                        <div class="empty-icon">💼</div>
+                        <h3>No jobs posted yet</h3>
+                        <p>Post your first job to start receiving applications from talented candidates.</p>
+                        <button class="btn btn-primary" onclick="openJobModal()">Post Your First Job</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================== -->
+            <!-- APPLICATIONS VIEW -->
+            <!-- ============================== -->
+            <section class="dashboard-view" id="view-applications">
+                <div class="view-header">
+                    <h2>Applications</h2>
+                    <div class="filter-group">
+                        <select id="appStatusFilter" class="filter-select" onchange="filterApplications()">
+                            <option value="all">All Status</option>
+                            <option value="applied">Applied</option>
+                            <option value="shortlisted">Shortlisted</option>
+                            <option value="accepted">Accepted</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="dashboard-table-wrapper">
+                    <table class="dashboard-table" id="applicationsTable">
+                        <thead>
+                            <tr>
+                                <th>Applicant</th>
+                                <th>Email</th>
+                                <th>Job Position</th>
+                                <th>Applied Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="applicationsBody">
+                            <tr>
+                                <td colspan="6" class="empty-state">No applications received yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ============================== -->
+            <!-- PROFILE VIEW -->
+            <!-- ============================== -->
+            <section class="dashboard-view" id="view-profile">
+                <div class="view-header">
+                    <h2>Company Profile</h2>
+                </div>
+                <div class="profile-form-card">
+                    <form id="profileForm" onsubmit="handleProfileUpdate(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profileCompanyName">Company Name</label>
+                                <div class="form-input-wrapper">
+                                    <span class="input-icon">🏢</span>
+                                    <input type="text" id="profileCompanyName" class="form-input"
+                                        placeholder="Your Company Name" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileIndustry">Industry</label>
+                                <div class="form-input-wrapper">
+                                    <select id="profileIndustry" class="form-input no-icon" required
+                                        style="padding-left: 14px; cursor: pointer;">
+                                        <option value="" disabled>Select industry</option>
+                                        <option value="Technology">Technology</option>
+                                        <option value="Finance & Banking">Finance & Banking</option>
+                                        <option value="Healthcare">Healthcare</option>
+                                        <option value="Education">Education</option>
+                                        <option value="Manufacturing">Manufacturing</option>
+                                        <option value="Retail & E-commerce">Retail & E-commerce</option>
+                                        <option value="Consulting">Consulting</option>
+                                        <option value="Media & Entertainment">Media & Entertainment</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profileWebsite">Website</label>
+                                <div class="form-input-wrapper">
+                                    <span class="input-icon">🌐</span>
+                                    <input type="url" id="profileWebsite" class="form-input"
+                                        placeholder="https://www.company.com">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileLocation">Location</label>
+                                <div class="form-input-wrapper">
+                                    <span class="input-icon">📍</span>
+                                    <input type="text" id="profileLocation" class="form-input"
+                                        placeholder="City, Country">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profileDescription">Company Description</label>
+                            <textarea id="profileDescription" class="form-textarea" rows="5"
+                                placeholder="Tell candidates about your company, culture, and what makes you unique..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-submit" id="profileSaveBtn">Save
+                            Profile</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- CV Viewer Modal -->
+    <div class="modal-overlay" id="cvViewerModal">
+        <div class="modal-content cv-viewer-modal" style="max-width:720px;max-height:90vh;overflow-y:auto;">
+            <div class="modal-header" style="display:flex;align-items:center;justify-content:space-between;">
+                <h2 id="cvViewerTitle">📄 Applicant CV</h2>
+                <button class="modal-close" onclick="closeCVViewer()">&times;</button>
+            </div>
+            <div id="cvViewerContent" style="padding:0 4px 12px;">
+                <div class="spinner"></div>
+                <p style="text-align:center;color:#94a3b8;">Loading CV...</p>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .cv-viewer-modal {
+            animation: cvModalIn 0.35s ease;
+        }
+
+        @keyframes cvModalIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .cv-rendered {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            color: #1e293b;
+        }
+
+        .cv-rendered .cv-header {
+            text-align: center;
+            padding: 24px 16px 18px;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.08), rgba(139, 92, 246, 0.06));
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
+        .cv-rendered .cv-header h2 {
+            color: #1e293b;
+            font-size: 1.45rem;
+            margin: 0 0 4px;
+            font-weight: 700;
+        }
+
+        .cv-rendered .cv-header .cv-contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            justify-content: center;
+            color: #64748b;
+            font-size: 0.8rem;
+            margin-top: 8px;
+        }
+
+        .cv-rendered .cv-header .cv-contact a {
+            color: #4f46e5;
+            text-decoration: none;
+        }
+
+        .cv-rendered .cv-summary {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: #475569;
+            padding: 0 4px;
+            margin-bottom: 18px;
+        }
+
+        .cv-section {
+            margin-bottom: 18px;
+        }
+
+        .cv-section-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #4f46e5;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(79, 70, 229, 0.15);
+        }
+
+        .cv-item {
+            padding: 10px 12px;
+            background: rgba(79, 70, 229, 0.03);
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+
+        .cv-item-title {
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 0.9rem;
+        }
+
+        .cv-item-sub {
+            color: #64748b;
+            font-size: 0.8rem;
+            margin-top: 2px;
+        }
+
+        .cv-item-desc {
+            color: #475569;
+            font-size: 0.82rem;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .cv-skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .cv-skill-tag {
+            padding: 5px 14px;
+            background: rgba(79, 70, 229, 0.08);
+            border: 1px solid rgba(79, 70, 229, 0.15);
+            border-radius: 20px;
+            color: #4f46e5;
+            font-size: 0.78rem;
+            font-weight: 500;
+        }
+
+        .cv-upload-frame {
+            width: 100%;
+            height: 500px;
+            border: none;
+            border-radius: 12px;
+            background: #f8fafc;
+        }
+
+        .cv-download-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(79, 70, 229, 0.08);
+            color: #4f46e5;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .cv-download-link:hover {
+            background: rgba(79, 70, 229, 0.15);
+        }
+
+        .cv-not-found {
+            text-align: center;
+            padding: 40px 20px;
+            color: #94a3b8;
+        }
+
+        .cv-not-found .cv-nf-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .btn-cv-view {
+            background: rgba(79, 70, 229, 0.08);
+            color: #4f46e5;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-cv-view:hover {
+            background: rgba(79, 70, 229, 0.15);
+            color: #3730a3;
+        }
+    </style>
+
+    <!-- Job Modal -->
+    <div class="modal-overlay" id="jobModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="jobModalTitle">Post New Job</h2>
+                <button class="modal-close" onclick="closeJobModal()">&times;</button>
+            </div>
+            <form id="jobForm" onsubmit="handleJobSubmit(event)">
+                <input type="hidden" id="editJobId" value="">
+
+                <div class="form-group">
+                    <label for="jobTitle">Job Title *</label>
+                    <div class="form-input-wrapper">
+                        <span class="input-icon">💼</span>
+                        <input type="text" id="jobTitle" class="form-input" placeholder="e.g. QA Engineer" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobType">Job Type *</label>
+                        <div class="form-input-wrapper">
+                            <select id="jobType" class="form-input no-icon" required
+                                style="padding-left: 14px; cursor: pointer;">
+                                <option value="" disabled selected>Select type</option>
+                                <option value="Full-time">Full-time</option>
+                                <option value="Part-time">Part-time</option>
+                                <option value="Internship">Internship</option>
+                                <option value="Remote">Remote</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobCategory">Category *</label>
+                        <div class="form-input-wrapper">
+                            <select id="jobCategory" class="form-input no-icon" required
+                                style="padding-left: 14px; cursor: pointer;">
+                                <option value="" disabled selected>Select category</option>
+                                <option value="Technology">Technology</option>
+                                <option value="Business & Finance">Business & Finance</option>
+                                <option value="Design & Creative">Design & Creative</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Education">Education</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="Government">Government</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobLocation">Location *</label>
+                        <div class="form-input-wrapper">
+                            <span class="input-icon">📍</span>
+                            <input type="text" id="jobLocation" class="form-input" placeholder="e.g. Mumbai, India"
+                                required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobSalary">Salary</label>
+                        <div class="form-input-wrapper">
+                            <span class="input-icon">💰</span>
+                            <input type="text" id="jobSalary" class="form-input" placeholder="e.g. ₹5L - ₹8L/year">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobDeadline">Application Deadline</label>
+                        <div class="form-input-wrapper">
+                            <span class="input-icon">📅</span>
+                            <input type="date" id="jobDeadline" class="form-input" style="padding-left: 42px;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="jobDescription">Job Description *</label>
+                    <textarea id="jobDescription" class="form-textarea" rows="4"
+                        placeholder="Describe the role, responsibilities, and what makes this opportunity exciting..."
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="jobRequirements">Requirements (one per line)</label>
+                    <textarea id="jobRequirements" class="form-textarea" rows="3"
+                        placeholder="3+ years of experience in software testing&#10;Knowledge of Selenium, JUnit&#10;Strong analytical skills"></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" onclick="closeJobModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="jobSubmitBtn">Post Job</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="./js/company-dashboard.js"></script>
+</body>
+
+</html>
